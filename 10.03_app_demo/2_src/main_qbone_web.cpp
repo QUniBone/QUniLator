@@ -34,6 +34,7 @@
 #include "qunibus.h"
 #include "ddrmem.h"
 #include "application.hpp"
+#include "cpu_idle.hpp"
 #include "webserver.hpp"
 #include "weblog.hpp"
 #include "webconfigs.hpp"
@@ -385,6 +386,8 @@ int main(int argc, char *argv[])
 	sigaction(SIGTERM, &sa, nullptr);
 	sigaction(SIGINT, &sa, nullptr);
 
+	// Apply the same CPU idle policy as the interactive menu.
+	disable_cpu_idle_states();
 	WEB_INFO(QUNILATOR_NAME " web service starting, " QUNIBUS_NAME " emulation.");
 
 	// The address width decides the layout of the IO page, so the emulation

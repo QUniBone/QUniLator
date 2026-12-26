@@ -76,6 +76,7 @@
 #include "qunibusadapter.hpp"
 
 #include "logger.hpp"
+#include "cpu_idle.hpp"
 #include "application.hpp"   // own
 
 // Singleton
@@ -417,23 +418,8 @@ int application_c::run(int argc, char *argv[])
             WARNING("cannot pin CPU governor to performance");
     }
 
-    // keep the CPU out of its idle states: leaving one costs wake-up latency
-    // on every bus event a device thread waits for. A kernel without cpuidle
-    // has no such files and nothing to disable.
-    for (unsigned state = 0;; state++) {
-        char path[80];
-        snprintf(path, sizeof path,
-                 "/sys/devices/system/cpu/cpu0/cpuidle/state%u/disable", state);
-        FILE *f = fopen(path, "w");
-        if (!f) {
-            if (errno != ENOENT)
-                WARNING("cannot disable CPU idle state %u", state);
-            break;
-        }
-        fputs("1\n", f);
-        fclose(f);
-    }
-
+    // Avoid wake-up latency on bus events in the interactive menu too.
+    disable_cpu_idle_states();
     // Test messages: visible if -verbose, -debug set.
     INFO("Printing verbose output.");
     DEBUG("Printing DEBUG output. Log file = \"%s\"", logger->default_filepath.c_str());
