@@ -251,16 +251,20 @@ function Notice({ text }: { text: string }) {
  * It stands as long as the update does: the board is slow until then, and
  * switching it off can damage the installation.
  */
-function CheckingUpdates({ running }: { running: boolean }) {
-  if (!running) return null;
-  return html`<div class="notice-bar" role="status"><span class="notice-text"><b>Checking for software updates.</b> Performance may be reduced until the check finishes.</span></div>`;
-}
-
 function Updating({ running }: { running: boolean }) {
   if (!running) return null;
   return html`<div class="notice-bar" role="status">
     <span class="notice-text"><b>A software update is running on this QUniLator.</b> The machine
       may run slower until it is done. Do not switch the power off.</span>
+  </div>`;
+}
+
+/** Says that the board is looking for updates, which slows it down meanwhile. */
+function CheckingUpdates({ running }: { running: boolean }) {
+  if (!running) return null;
+  return html`<div class="notice-bar" role="status">
+    <span class="notice-text"><b>Checking for software updates.</b> Performance
+      may be reduced until the check finishes.</span>
   </div>`;
 }
 
@@ -290,7 +294,7 @@ export function App() {
       <${Topbar} title=${title} hw=${s.hw} settings=${s.settings} connected=${s.connected}
         update=${s.update} onUpdateClick=${() => guardedRoute(loc, '/system/update')} />
       <${Updating} running=${s.updating} />
-          <${CheckingUpdates} running=${s.update?.state === 'checking' && !s.updating} />
+      <${CheckingUpdates} running=${s.update?.state === 'checking' && !s.updating} />
       <${Notice} text=${s.notice} />
       <main class="content">
         <${Router}>
