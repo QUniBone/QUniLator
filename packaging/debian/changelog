@@ -16,6 +16,8 @@ qbone (1.30.0-1) trixie; urgency=low
     background, which slows the board down. Every page now shows a notice while
     that happens, and System › Shut down warns before it interrupts one.
     POST /api/system/shutdown answers 409 meanwhile, unless forced.
+    A second notice stands while the board only looks for updates, which also
+    takes some of its speed.
   * CPU idle states. The service keeps the CPU out of them, so a device
     answers the bus without a wake-up delay.
   * VT100. The terminal keeps its SET-UP settings in the browser, and lets go
@@ -25,7 +27,7 @@ qbone (1.30.0-1) trixie; urgency=low
   * Development kit. TI moved the PRU compiler, and `qunilator-devkit` fetches
     it from its new address.
 
- -- Hans Huebner <hans@huebner.org>  Sat, 26 Dec 2026 11:25:05 +0100
+ -- Hans Huebner <hans@huebner.org>  Sun, 27 Dec 2026 19:14:36 +0100
 
 qbone (1.29.0-1) trixie; urgency=low
 
